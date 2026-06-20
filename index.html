@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventFlow - Premium Event & Conference Manager</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Boxicons for Modern Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Glow Decorative Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class='bx bx-party logo-icon'></i>
+                    <span>Event<span class="highlight">Flow</span></span>
+                </div>
+                <button class="mobile-close-btn" id="mobile-close-btn">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#dashboard" class="nav-link active" data-view="dashboard">
+                            <i class='bx bxs-dashboard nav-icon'></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#events" class="nav-link" data-view="events">
+                            <i class='bx bxs-calendar nav-icon'></i>
+                            <span>Events</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#media" class="nav-link" data-view="media">
+                            <i class='bx bxs-playlist nav-icon'></i>
+                            <span>Media Vault</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#create" class="nav-link" data-view="create">
+                            <i class='bx bxs-plus-circle nav-icon'></i>
+                            <span>Create Event</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle-container">
+                    <span class="theme-label"><i class='bx bx-moon'></i> Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="user-profile">
+                    <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=admin" alt="Admin Avatar" class="avatar">
+                    <div class="user-info">
+                        <span class="user-name">Alex Morgan</span>
+                        <span class="user-role">Event Director</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="mobile-toggle-btn" id="mobile-toggle-btn">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <div class="greeting-container">
+                        <h1 id="view-title">Dashboard</h1>
+                        <p class="subtitle" id="view-subtitle">Welcome back, Alex. Here is your overview.</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class='bx bx-search search-icon'></i>
+                        <input type="text" id="global-search" placeholder="Search events, speakers, locations...">
+                    </div>
+                    <button class="btn btn-primary btn-glow" id="header-create-btn">
+                        <i class='bx bx-plus'></i>
+                        <span>Create Event</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="view-content-wrapper">
+                
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="dashboard-view" class="view-pane active">
+                    <!-- Statistics Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel animate-on-load">
+                            <div class="stat-icon-wrapper purple-glow">
+                                <i class='bx bxs-calendar-event stat-icon'></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total Events</span>
+                                <h3 class="stat-value" id="stat-total-events">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel animate-on-load" style="animation-delay: 0.1s;">
+                            <div class="stat-icon-wrapper cyan-glow">
+                                <i class='bx bxs-user-voice stat-icon'></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Conferences</span>
+                                <h3 class="stat-value" id="stat-total-conferences">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel animate-on-load" style="animation-delay: 0.2s;">
+                            <div class="stat-icon-wrapper pink-glow">
+                                <i class='bx bxs-group stat-icon'></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Total RSVPs</span>
+                                <h3 class="stat-value" id="stat-total-rsvps">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel animate-on-load" style="animation-delay: 0.3s;">
+                            <div class="stat-icon-wrapper orange-glow">
+                                <i class='bx bxs-image stat-icon'></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Media Items</span>
+                                <h3 class="stat-value" id="stat-total-media">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Content Layout -->
+                    <div class="dashboard-layout">
+                        <!-- Left Panel: Featured / Upcoming Event -->
+                        <div class="dashboard-left-panel glass-panel animate-on-load" style="animation-delay: 0.4s;">
+                            <div class="panel-header">
+                                <h2>Featured Event</h2>
+                                <span class="badge badge-success" id="featured-badge">Live Soon</span>
+                            </div>
+                            <div class="featured-card" id="featured-event-container">
+                                <!-- Dynamically populated by JS -->
+                                <div class="loading-placeholder">Loading featured event...</div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Registrations & Stats -->
+                        <div class="dashboard-right-panel glass-panel animate-on-load" style="animation-delay: 0.5s;">
+                            <div class="panel-header">
+                                <h2>Recent Registrations</h2>
+                                <a href="#events" class="panel-link" id="view-all-events-link">View Events</a>
+                            </div>
+                            <div class="registrations-list" id="recent-registrations-container">
+                                <!-- Dynamically populated by JS -->
+                                <div class="loading-placeholder">Loading recent RSVPs...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. EVENTS DIRECTORY VIEW -->
+                <section id="events-view" class="view-pane">
+                    <!-- Filters Toolbar -->
+                    <div class="toolbar glass-panel">
+                        <div class="filter-group">
+                            <span class="filter-label">Filter:</span>
+                            <div class="chips-container" id="category-chips">
+                                <button class="chip active" data-category="all">All</button>
+                                <button class="chip" data-category="Conference">Conferences</button>
+                                <button class="chip" data-category="Workshop">Workshops</button>
+                                <button class="chip" data-category="Festival">Festivals</button>
+                                <button class="chip" data-category="Seminar">Seminars</button>
+                            </div>
+                        </div>
+                        <div class="sort-group">
+                            <i class='bx bx-sort-alt-2 sort-icon'></i>
+                            <select id="event-sort" class="select-input">
+                                <option value="date-asc">Date: Upcoming First</option>
+                                <option value="date-desc">Date: Latest First</option>
+                                <option value="title-asc">Alphabetical: A-Z</option>
+                                <option value="rsvps-desc">Popularity: RSVP count</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Events Grid -->
+                    <div class="events-grid" id="events-grid-container">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 3. MEDIA VAULT VIEW -->
+                <section id="media-view" class="view-pane">
+                    <div class="media-layout">
+                        <!-- Media Panel Controls -->
+                        <div class="media-controls glass-panel">
+                            <h2>Media Vault</h2>
+                            <p class="panel-desc">Manage, store, and stream photos and videos from conferences and events.</p>
+                            
+                            <!-- Event Filter Selector -->
+                            <div class="form-group">
+                                <label for="media-event-filter">Filter by Event</label>
+                                <select id="media-event-filter" class="select-input">
+                                    <option value="all">All Events</option>
+                                    <!-- Options populated dynamically -->
+                                </select>
+                            </div>
+
+                            <hr class="separator">
+
+                            <!-- Upload Zone -->
+                            <div class="upload-zone" id="media-upload-zone">
+                                <input type="file" id="media-file-input" accept="image/*,video/*" multiple class="file-input-hidden">
+                                <i class='bx bxs-cloud-upload upload-icon'></i>
+                                <h3>Drag & Drop Media</h3>
+                                <p>Upload images or videos (MP4, PNG, JPG)</p>
+                                <button class="btn btn-secondary btn-sm" id="browse-media-btn">Browse Files</button>
+                            </div>
+                        </div>
+
+                        <!-- Media Gallery Grid -->
+                        <div class="media-gallery-container">
+                            <div class="gallery-header">
+                                <span id="gallery-count">0 items found</span>
+                                <div class="gallery-filter-chips">
+                                    <button class="chip-sm active" data-type="all">All Media</button>
+                                    <button class="chip-sm" data-type="image"><i class='bx bx-image-alt'></i> Photos</button>
+                                    <button class="chip-sm" data-type="video"><i class='bx bx-video'></i> Videos</button>
+                                </div>
+                            </div>
+                            <div class="media-grid" id="media-grid-container">
+                                <!-- Dynamically populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. CREATE EVENT VIEW -->
+                <section id="create-view" class="view-pane">
+                    <div class="create-event-container glass-panel">
+                        <div class="form-header">
+                            <h2 id="form-title">Create New Event</h2>
+                            <p id="form-desc">Define details, set location, schedule sessions, and publish the event.</p>
+                        </div>
+                        
+                        <form id="event-form" class="event-form">
+                            <input type="hidden" id="event-id">
+                            
+                            <div class="form-grid">
+                                <!-- General Details -->
+                                <div class="form-section">
+                                    <h3><i class='bx bx-info-circle'></i> General Info</h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="event-title">Event Title <span class="required">*</span></label>
+                                        <input type="text" id="event-title" required placeholder="e.g. NextGen Web Summit 2026">
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="event-category">Category <span class="required">*</span></label>
+                                            <select id="event-category" required class="select-input">
+                                                <option value="Conference">Conference</option>
+                                                <option value="Workshop">Workshop</option>
+                                                <option value="Festival">Festival</option>
+                                                <option value="Seminar">Seminar</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="event-speaker">Speaker / Host <span class="required">*</span></label>
+                                            <input type="text" id="event-speaker" required placeholder="e.g. Dr. Jane Doe">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="event-date">Date <span class="required">*</span></label>
+                                            <input type="date" id="event-date" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="event-time">Time <span class="required">*</span></label>
+                                            <input type="time" id="event-time" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="event-location">Location / Venue <span class="required">*</span></label>
+                                        <input type="text" id="event-location" required placeholder="e.g. Tech Arena Hall 4 or Virtual (Zoom)">
+                                    </div>
+                                </div>
+
+                                <!-- Cover Image & Description -->
+                                <div class="form-section">
+                                    <h3><i class='bx bx-image-add'></i> Event Media & Description</h3>
+                                    
+                                    <!-- Image selector (Defaults or upload) -->
+                                    <div class="form-group">
+                                        <label>Cover Image</label>
+                                        <div class="cover-selector-tabs">
+                                            <button type="button" class="tab-btn active" id="tab-btn-presets">Default Presets</button>
+                                            <button type="button" class="tab-btn" id="tab-btn-custom">Custom Upload</button>
+                                        </div>
+
+                                        <!-- Presets container -->
+                                        <div class="presets-container" id="presets-container">
+                                            <label class="preset-option">
+                                                <input type="radio" name="cover-preset" value="assets/technexus.png" checked>
+                                                <img src="assets/technexus.png" alt="TechNexus">
+                                                <span class="preset-name">TechNexus</span>
+                                            </label>
+                                            <label class="preset-option">
+                                                <input type="radio" name="cover-preset" value="assets/innovateai.png">
+                                                <img src="assets/innovateai.png" alt="InnovateAI">
+                                                <span class="preset-name">InnovateAI</span>
+                                            </label>
+                                            <label class="preset-option">
+                                                <input type="radio" name="cover-preset" value="assets/decosummit.png">
+                                                <img src="assets/decosummit.png" alt="DecoSummit">
+                                                <span class="preset-name">DecoSummit</span>
+                                            </label>
+                                            <label class="preset-option">
+                                                <input type="radio" name="cover-preset" value="assets/glowfest.png">
+                                                <img src="assets/glowfest.png" alt="GlowFest">
+                                                <span class="preset-name">GlowFest</span>
+                                            </label>
+                                        </div>
+
+                                        <!-- Custom file upload container (Hidden by default) -->
+                                        <div class="custom-cover-upload hidden" id="custom-cover-upload">
+                                            <input type="file" id="cover-file-input" accept="image/*" class="file-input-hidden">
+                                            <div class="cover-drop-zone" id="cover-drop-zone">
+                                                <i class='bx bx-image-add upload-icon-sm'></i>
+                                                <p>Drop cover image here or click to browse</p>
+                                                <span id="cover-file-name" class="file-name-label"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="event-description">Description <span class="required">*</span></label>
+                                        <textarea id="event-description" required rows="5" placeholder="Write a detailed description about the event objectives, target audience, and key highlights..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Agenda Component -->
+                            <div class="agenda-section-wrapper">
+                                <div class="agenda-header-row">
+                                    <h3><i class='bx bx-list-ol'></i> Event Agenda / Schedule</h3>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="add-agenda-item-btn">
+                                        <i class='bx bx-plus'></i> Add Agenda Item
+                                    </button>
+                                </div>
+                                <div class="agenda-items-container" id="agenda-items-container">
+                                    <!-- Populated dynamically (starts with 1 item) -->
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="cancel-event-btn">Cancel</button>
+                                <button type="submit" class="btn btn-primary btn-glow" id="submit-event-btn">Publish Event</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL OVERLAYS -->
+
+    <!-- 1. EVENT DETAILS MODAL -->
+    <div class="modal-backdrop" id="event-details-modal">
+        <div class="modal-card event-modal glass-panel">
+            <button class="modal-close-btn" id="close-event-modal-btn">
+                <i class='bx bx-x'></i>
+            </button>
+            <div class="modal-cover" id="modal-cover-img" style="background-image: url('assets/technexus.png');">
+                <div class="modal-cover-overlay"></div>
+                <div class="modal-cover-details">
+                    <span class="badge" id="modal-event-category">Conference</span>
+                    <h2 id="modal-event-title">TechNexus 2026 Developer Summit</h2>
+                    <div class="modal-meta-row">
+                        <span><i class='bx bx-calendar'></i> <span id="modal-event-date">Oct 12, 2026</span></span>
+                        <span><i class='bx bx-time'></i> <span id="modal-event-time">09:00 AM</span></span>
+                        <span><i class='bx bx-map'></i> <span id="modal-event-location">Convention Center, Hall A</span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-body-layout">
+                <!-- Modal Left: Description & Agenda -->
+                <div class="modal-body-left">
+                    <div class="modal-section">
+                        <h3>About the Event</h3>
+                        <p class="description-text" id="modal-event-desc">Loading event details...</p>
+                    </div>
+                    
+                    <div class="modal-section">
+                        <h3>Agenda & Sessions</h3>
+                        <ul class="modal-agenda-list" id="modal-agenda-list">
+                            <!-- Dynamic agenda items -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Modal Right: Host & Registration -->
+                <div class="modal-body-right">
+                    <div class="host-profile-card">
+                        <span class="card-label">Hosted By</span>
+                        <div class="host-info">
+                            <div class="host-avatar">
+                                <i class='bx bx-user-voice'></i>
+                            </div>
+                            <div>
+                                <h4 id="modal-event-speaker">Dr. Sarah Jenkins</h4>
+                                <p>Keynote Speaker</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="registration-action-card">
+                        <div class="rsvp-status-summary">
+                            <div class="rsvp-stat">
+                                <span class="val" id="modal-rsvp-count">0</span>
+                                <span class="lbl">RSVPs</span>
+                            </div>
+                            <div class="rsvp-avatars" id="modal-rsvp-avatars">
+                                <!-- SVG avatar stacks -->
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-block btn-glow" id="modal-register-btn">RSVP For Event</button>
+                        <p class="rsvp-footer-text">Secure your spot. Limited seating available.</p>
+                    </div>
+
+                    <div class="event-actions-row">
+                        <button class="btn btn-secondary btn-sm btn-icon" id="modal-edit-event-btn" title="Edit Event">
+                            <i class='bx bx-edit'></i> Edit Event
+                        </button>
+                        <button class="btn btn-danger btn-sm btn-icon" id="modal-delete-event-btn" title="Delete Event">
+                            <i class='bx bx-trash'></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MEDIA LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="media-lightbox-modal">
+        <div class="lightbox-container">
+            <button class="modal-close-btn lightbox-close" id="close-lightbox-btn">
+                <i class='bx bx-x'></i>
+            </button>
+            <button class="lightbox-nav-btn prev-btn" id="lightbox-prev-btn">
+                <i class='bx bx-chevron-left'></i>
+            </button>
+            
+            <div class="lightbox-content-wrapper">
+                <div class="lightbox-media-holder" id="lightbox-media-holder">
+                    <!-- Image or video injected here -->
+                </div>
+                <div class="lightbox-sidebar">
+                    <div class="lightbox-header">
+                        <h3 id="lightbox-media-title">Media Title</h3>
+                        <span class="badge badge-primary" id="lightbox-event-name">Event Name</span>
+                    </div>
+                    <div class="lightbox-meta">
+                        <div class="meta-item">
+                            <span class="lbl">File Type</span>
+                            <span class="val" id="lightbox-file-type">Image</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="lbl">Upload Date</span>
+                            <span class="val" id="lightbox-upload-date">June 20, 2026</span>
+                        </div>
+                    </div>
+                    <div class="lightbox-actions">
+                        <a href="#" class="btn btn-primary btn-sm btn-block text-center" id="lightbox-download-btn" download>
+                            <i class='bx bx-download'></i> Download Media
+                        </a>
+                        <button class="btn btn-danger btn-sm btn-block" id="lightbox-delete-btn">
+                            <i class='bx bx-trash'></i> Delete Media
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="lightbox-nav-btn next-btn" id="lightbox-next-btn">
+                <i class='bx bx-chevron-right'></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- IndexedDB and main application script -->
+    <script src="app.js"></script>
+</body>
+</html>
